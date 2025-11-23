@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecipeShare - Share & Collaborate on Recipes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🍳</span>
+                <h1>RecipeShare</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-filter="all">All Recipes</button>
+                <button class="nav-btn" data-filter="breakfast">Breakfast</button>
+                <button class="nav-btn" data-filter="lunch">Lunch</button>
+                <button class="nav-btn" data-filter="dinner">Dinner</button>
+                <button class="nav-btn" data-filter="dessert">Dessert</button>
+            </nav>
+            <button class="btn-primary add-recipe-btn" id="addRecipeBtn">
+                <span>+</span> Add Recipe
+            </button>
+        </div>
+    </header>
+
+    <!-- Search Bar -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search recipes by name, ingredients, or cuisine...">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="recipes-grid" id="recipesGrid">
+                <!-- Recipe cards will be dynamically inserted here -->
+            </div>
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">🍽️</div>
+                <h2>No recipes found</h2>
+                <p>Try adjusting your search or add a new recipe!</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add/Edit Recipe Modal -->
+    <div class="modal" id="recipeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Recipe</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="recipeForm" class="recipe-form">
+                <div class="form-group">
+                    <label for="recipeName">Recipe Name *</label>
+                    <input type="text" id="recipeName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recipeCategory">Category *</label>
+                        <select id="recipeCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="breakfast">Breakfast</option>
+                            <option value="lunch">Lunch</option>
+                            <option value="dinner">Dinner</option>
+                            <option value="dessert">Dessert</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="recipeCuisine">Cuisine</label>
+                        <input type="text" id="recipeCuisine" placeholder="e.g., Italian, Asian">
+                    </div>
+                    <div class="form-group">
+                        <label for="recipeTime">Prep Time (minutes)</label>
+                        <input type="number" id="recipeTime" min="1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="recipeImage">Image URL</label>
+                    <input type="url" id="recipeImage" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-group">
+                    <label for="recipeIngredients">Ingredients *</label>
+                    <textarea id="recipeIngredients" rows="4" required placeholder="Enter each ingredient on a new line"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="recipeInstructions">Instructions *</label>
+                    <textarea id="recipeInstructions" rows="6" required placeholder="Enter step-by-step instructions"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Recipe</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Recipe Detail Modal -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content detail-modal">
+            <button class="close-btn" id="closeDetailModal">&times;</button>
+            <div id="recipeDetailContent">
+                <!-- Recipe details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
